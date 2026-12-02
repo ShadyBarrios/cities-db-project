@@ -8,6 +8,10 @@
     ],
     "rewrites": [
       {
+        "source": "/api/**",
+        "function": "get_service_requests"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }
@@ -21,9 +25,6 @@
       "ignore": [
         "venv",
         ".git",
-        "firebase-debug.log",
-        "firebase-debug.*.log",
-        "*.pyc",
         "__pycache__"
       ]
     }

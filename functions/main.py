@@ -1,21 +1,37 @@
-# Welcome to Cloud Functions for Firebase for Python!
-# To get started, simply uncomment the below code or create your own.
-# Deploy with `firebase deploy`
-
+import json
+import os
+import psycopg
 from firebase_functions import https_fn
-from firebase_functions.options import set_global_options
-from firebase_admin import initialize_app
 
-# For cost control, you can set the maximum number of containers that can be
-# running at the same time. This helps mitigate the impact of unexpected
-# traffic spikes by instead downgrading performance. This limit is a per-function
-# limit. You can override the limit for each function using the max_instances
-# parameter in the decorator, e.g. @https_fn.on_request(max_instances=5).
-set_global_options(max_instances=10)
 
-# initialize_app()
-#
-#
-# @https_fn.on_request()
-# def on_request_example(req: https_fn.Request) -> https_fn.Response:
-#     return https_fn.Response("Hello world!")
+@https_fn.on_request(secrets=["DATABASE_URL"])
+def get_service_requests(req: https_fn.Request) -> https_fn.Response:
+    db_url = os.environ.get("DATABASE_URL")
+    if not db_url:
+        return https_fn.Response(
+            json.dumps({"connected": False, "error": "DATABASE_URL is missing"}),
+            status=500,
+            mimetype="application/json",
+        )
+
+    try:
+        with psycopg.connect(db_url, connect_timeout=5) as conn:
+            with conn.cursor() as cur:
+                cur.execute("SELECT 1;")
+                cur.execute(
+                    "SELECT table_name FROM information_schema.tables "
+                    "WHERE table_schema = 'public' ORDER BY table_name;"
+                )
+                tables = [row[0] for row in cur.fetchall()]
+
+        return https_fn.Response(
+            json.dumps({"connected": True, "tables": tables}),
+            status=200,
+            mimetype="application/json",
+        )
+    except Exception as exc:
+        return https_fn.Response(
+            json.dumps({"connected": False, "error": str(exc)}),
+            status=500,
+            mimetype="application/json",
+        )
