@@ -10,3 +10,6 @@ data/
 
 # npm and firebase stuff
 node_modules/
+.firebase/
+
+*.pdf

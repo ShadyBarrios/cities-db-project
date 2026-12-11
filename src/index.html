@@ -3,22 +3,60 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>311 Explorer</title>
+  <title>G2 - LA vs NYC</title>
+  <!-- picocss framework for easier styling -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
   <main class="container">
-    <h1>311 Service Requests</h1>
-    <button id="test-btn">Test Local API &amp; DB</button>
-    <pre id="output">Click the button to query /api/requests...</pre>
+    <h1>LA vs NYC - Thi Thi & Scott - tkhin002 & sgonz266</h1>
+
+    <!-- landing page: pick a dataset (up n down arrows to move, Enter to open, or click) -->
+    <section id="landing-view">
+      <p>Choose a dataset</p>
+      <ul id="dataset-list" class="dataset-list" role="listbox" aria-label="Datasets">
+        <li role="option" data-table="la_requests">LA - Cleaned</li>
+        <li role="option" data-table="nyc_requests">NYC - Cleaned</li>
+        <li role="option" data-table="unified_requests">Unified</li>
+      </ul>
+      <p class="hint">Use &uarr; / &darr; to navigate. Click Enter to select.</p>
+    </section>
+
+    <!-- data goes here -->
+    <section id="table-view" hidden>
+      <div class="toolbar">
+        <select id="dataset-select" aria-label="Dataset">
+          <option value="la_requests">LA - Cleaned</option>
+          <option value="nyc_requests">NYC - Cleaned</option>
+          <option value="unified_requests">Unified</option>
+        </select>
+        <p id="status">Loading…</p>
+      </div>
+
+      <div class="table-wrap">
+        <table id="data-table">
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- button to add one of the hidden columns -->
+      <div id="column-menu" class="column-menu" role="menu" hidden>
+        <ul></ul>
+      </div>
+
+      <!-- page controls -->
+      <nav class="pager" aria-label="Pagination">
+        <button id="prev-btn" class="outline" aria-label="Previous page">&larr;</button>
+        <label for="page-input">Page</label>
+        <input id="page-input" type="number" min="1" value="1" />
+        <span>of <span id="page-total">…</span></span>
+        <button id="next-btn" class="outline" aria-label="Next page">&rarr;</button>
+      </nav>
+    </section>
   </main>
-  <script>
-    document.getElementById("test-btn").addEventListener("click", async () => {
-      const out = document.getElementById("output");
-      out.textContent = "Loading...";
-      const res = await fetch("/api/requests");
-      out.textContent = JSON.stringify(await res.json(), null, 2);
-    });
-  </script>
+
+  <script type="module" src="/js/app.js"></script>
 </body>
 </html>
