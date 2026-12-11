@@ -87,8 +87,8 @@ function date_input(label, name, value) {
   return wrap;
 }
 
-// Keeps From <= To: each picker greys out dates past the other's value (min/max),
-// and a typed-in date that breaks the rule is pulled back to the other's value.
+// the point of this function is to make sure that the 'from' date cant be after the 'to' date
+// otherwise its a nonsensical query
 function link_dates(fromInput, toInput) {
   const sync_bounds = () => {
     toInput.min = fromInput.value;

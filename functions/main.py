@@ -13,8 +13,7 @@ TABLE_IDENTIFIERS = {
     "la_requests": "srnumber",
 }
 
-# Attributes the frontend may filter on, per table (same list as FILTER_ATTRIBUTES in src/js/attributes.js).
-# "choice": pick any of the attribute's values. "range": a from/to date range.
+# attributes the frontend may filter on
 FILTERABLE = {
     "la_requests": {
         "choice": ["ncname", "status", "owner", "requesttype", "requestsource", "zipcode"],

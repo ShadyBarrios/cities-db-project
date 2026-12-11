@@ -159,7 +159,7 @@
   border: none;
   border-radius: 0;
   background: none;
-  color: var(--pico-color);
+  color: var(--pico-primary);
   text-align: left;
   font-size: 0.85rem;
 }
