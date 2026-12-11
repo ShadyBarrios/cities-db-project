@@ -8,7 +8,10 @@
 //   returns: { "total": 123456 }
 //   this one is done 'async' to prevent blocking
 //
+//   both take the current filters too (see filters.js)
+//
 import { DEFAULT_ATTRIBUTES } from "./attributes.js";
+import { set_filters_table, on_filters_apply, filter_params } from "./filters.js";
 
 // important consts
 const API_URL = "/api/requests";
@@ -168,9 +171,9 @@ document.querySelector(".table-wrap").addEventListener("scroll", close_attribute
 function update_status() {
   const first = (page - 1) * PAGE_SIZE + 1;
   statusEl.textContent = currentRequests.length
-    ? `Rows ${first.toLocaleString()}–${(first + currentRequests.length - 1).toLocaleString()} · ` +
-      `${visible_attributes().length} of ${schema.length} columns`
-    : "No rows";
+    ? `Tuples ${first.toLocaleString()} thru ${(first + currentRequests.length - 1).toLocaleString()} | ` +
+      `${visible_attributes().length} of ${schema.length} attributes`
+    : "No tuples";
 }
 
 function update_pager() {
@@ -186,6 +189,7 @@ async function load() {
     table: currentTable,
     limit: PAGE_SIZE,
     offset: (page - 1) * PAGE_SIZE,
+    ...filter_params(),
   });
   statusEl.textContent = "Loading…";
 
@@ -212,7 +216,7 @@ async function load() {
 
 async function load_total() {
   const id = ++countId;
-  const params = new URLSearchParams({ table: currentTable, count: 1 });
+  const params = new URLSearchParams({ table: currentTable, count: 1, ...filter_params() });
   try {
     const res = await fetch(`${API_URL}?${params}`);
     const data = await res.json();
@@ -243,10 +247,24 @@ nextButton.addEventListener("click", () => { if (nextPageAvailable) go_to(page +
 // "change" fires on Enter or when the box loses focus, not on every keystroke.
 pageInput.addEventListener("change", () => go_to(parseInt(pageInput.value, 10)));
 
+// Reload from page 1 with the current filters (keeps the columns shown).
+function reload() {
+  page = 1;
+  nextPageAvailable = false;
+  totalPages = null;
+  pageInput.removeAttribute("max");
+  pageTotal.textContent = "…";
+  close_attribute_menu();
+  load();
+  load_total();
+}
+on_filters_apply(reload);
+
 // Show a dataset from page 1. Exported for app.js.
 export function show_table(name) {
   if (name === currentTable) return;
   currentTable = name;
+  set_filters_table(name);
   page = 1;
   nextPageAvailable = false;
   totalPages = null;

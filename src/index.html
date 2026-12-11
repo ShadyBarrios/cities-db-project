@@ -32,6 +32,7 @@
           <option value="unified_requests">Unified</option>
         </select>
         <p id="status">Loading…</p>
+        <button id="filters-btn" class="filters-btn" aria-haspopup="dialog">filters</button>
       </div>
 
       <div class="table-wrap">
@@ -54,6 +55,24 @@
         <span>of <span id="page-total">…</span></span>
         <button id="next-btn" class="outline" aria-label="Next page">&rarr;</button>
       </nav>
+
+      <!-- filters popup menu -->
+      <dialog id="filters-dialog" aria-labelledby="filters-title">
+        <article>
+          <header>
+            <button class="close-dialog" aria-label="Close" rel="prev"></button>
+            <h3 id="filters-title">Filters</h3>
+          </header>
+          <form id="filters-form">
+            <p id="filters-status" class="hint"></p>
+            <div id="filters-body"></div>
+          </form>
+          <footer>
+            <button id="filters-clear" type="button" class="secondary outline">Clear all</button>
+            <button id="filters-apply" type="button">Apply</button>
+          </footer>
+        </article>
+      </dialog>
     </section>
   </main>
 

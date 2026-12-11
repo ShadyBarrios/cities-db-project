@@ -169,3 +169,55 @@
   background: var(--pico-secondary-background);
   color: var(--pico-secondary-inverse);
 }
+
+/* Light blue "Filters" button next to the page counter */
+.pager .filters-btn {
+  background: #bfe3ff;
+  border-color: #bfe3ff;
+  color: #0b3a5c;
+}
+
+.pager .filters-btn:hover,
+.pager .filters-btn:focus {
+  background: #a6d6fb;
+  border-color: #a6d6fb;
+}
+
+/* Filters popup */
+#filters-dialog article {
+  width: min(40rem, 95vw);
+  max-width: none;
+}
+
+#filters-status:empty {
+  display: none;
+}
+
+#filters-body fieldset .grid label {
+  margin: 0;
+}
+
+.filter-choice {
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.filter-choice input[type="search"] {
+  margin: 0.5rem 0;
+}
+
+.filter-options {
+  max-height: 14rem;
+  overflow-y: auto;
+  font-size: 0.85rem;
+}
+
+.filter-options label {
+  display: block;
+  margin: 0 0 0.25rem;
+}
+
+.filter-options label[hidden] {
+  display: none;
+}
